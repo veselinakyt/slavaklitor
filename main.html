@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>В петле — Point &amp; Click Квест</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Главное меню -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-panel">
+      <h1 class="menu-logo">В петле</h1>
+      <button class="slant-btn" id="btn-new-game">новая игра</button>
+      <button class="slant-btn" id="btn-load-menu">загрузить</button>
+      <button class="slant-btn" id="btn-settings">настройки</button>
+      <button class="slant-btn" id="btn-exit">выйти</button>
+    </div>
+  </section>
+
+  <!-- Настройки -->
+  <section id="screen-settings" class="screen">
+    <div class="subscreen-container">
+      <button class="back-arrow-btn" id="btn-back-settings">↩</button>
+      <h2 class="subscreen-title">настройки</h2>
+      <div class="settings-grid">
+        <label class="setting-label">Громкость</label>
+        <div class="volume-control" id="volume-control"><div class="volume-fill" id="volume-fill"></div></div>
+        <label class="setting-label">Язык</label>
+        <select id="select-lang" class="beige-select">
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+        <label class="setting-label">Эффекты</label>
+        <button id="btn-toggle-fx" class="beige-btn">Вкл.</button>
+      </div>
+      <button id="btn-reset-settings" class="beige-btn">сбросить</button>
+    </div>
+  </section>
+
+  <!-- Сохранение / Загрузка -->
+  <section id="screen-saves" class="screen">
+    <button class="back-arrow-btn" id="btn-back-saves">↩</button>
+    <div class="subscreen-container">
+      <h2 class="subscreen-title">сохранение / загрузка</h2>
+      <div class="saves-tabs">
+        <button class="tab-btn" id="tab-save">сохранить</button>
+        <button class="tab-btn active" id="tab-load">загрузить</button>
+      </div>
+      <div class="slots-grid" id="slots-grid"></div>
+    </div>
+  </section>
+
+  <!-- Игровой экран -->
+  <section id="screen-game" class="screen game-layout">
+    <header class="game-hud">
+      <div class="hud-left"><span id="hud-scene-title">Невский проспект и задержание</span></div>
+      <div class="hud-right">
+        <button class="hud-btn" id="btn-game-save">сохранить</button>
+        <button class="hud-btn" id="btn-game-load">загрузить</button>
+        <button class="hud-btn" id="btn-game-settings">настройки</button>
+        <button class="hud-btn" id="btn-game-menu">в меню</button>
+      </div>
+    </header>
+    <main class="stage-wrap">
+      <div class="screen-border"></div>
+      <div class="loop-flash" id="loopFlash"></div>
+      <canvas id="sceneCanvas"></canvas>
+      <div id="hotspots-layer"></div>
+
+      <div class="crank-hud hidden" id="crankHud">
+        <div class="crank-title">ЗАКРУТИ ОКНО! (ДЕРЖИСЬ ЗА РУЧКУ!)</div>
+        <div class="crank-wheel" id="crankWheel">
+          <div class="crank-arm" id="crankArm"><div class="crank-knob"></div></div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="windowProgressBar"></div></div>
+        <div class="crank-hint">Крути колесо мышкой/пальцем или жми [ ПРОБЕЛ / E ]</div>
+      </div>
+
+      <div class="dialogue-box">
+        <div class="portrait-frame" id="portraitFrame">
+          <canvas id="portraitCanvas" width="80" height="80"></canvas>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+        <div class="dialogue-content">
+          <div>
+            <div class="speaker-name" id="speaker">Слава</div>
+            <div class="dialogue-text" id="dialogue-text"></div>
+          </div>
+          <div class="choices" id="choices"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- Поражение -->
+  <section id="screen-fail" class="screen">
+    <div class="end-box">
+      <h2 class="end-title">СРОК НЕ ОТБЫТ</h2>
+      <p class="end-desc" id="fail-reason"></p>
+      <button class="slant-btn" id="btn-retry-loop">вернуться к зданию суда</button>
+    </div>
+  </section>
+
+  <!-- Победа -->
+  <section id="screen-victory" class="screen">
+    <div class="end-box">
+      <h2 class="end-title">ФИНАЛ: ВОЗВРАЩЕНИЕ ДОМОЙ</h2>
+      <p class="end-desc">На тысячу первый виток за окном показались знакомые улицы. Оперативник открыл дверь: «Хороший ты парень, Слава. Запомни этот урок, забудь слово "клитор" и иди домой».</p>
+      <div id="final-stats"></div>
+      <button class="slant-btn" id="btn-finish-to-menu">в главное меню</button>
+    </div>
+  </section>
+
+  <!-- Модальное окно -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <img src="frame.png" class="modal-frame" alt="">
+      <p class="modal-text" id="modal-text"></p>
+      <div class="modal-actions">
+        <button class="pill-btn" id="modal-yes">да</button>
+        <button class="pill-btn" id="modal-no">нет</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
